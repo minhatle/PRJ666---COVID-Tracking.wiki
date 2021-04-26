@@ -1,0 +1,74 @@
+1	Introduction
+1.1	Purpose
+There is an application for tracing citizen’s status to prevent the spread of COVID infected people. Our team has been assembled so that retail businesses within Canada with minimal experience is able to track COVID status of customers coming to the store every day, and user with confidence to protect themselves from COVID virus. Which will record essentials like time (in Real-time), exact coordinates such as WIFI connections, camera. Devices like Android OS with API 23 in any mobile phones such as Nexus, Pixel, Samsung, or Nokia will be able to utilize all this app has to offer, making this application a must have for any citizen and any retail stores with an Android device. 
+1.2	Project Scope
+Our goal for this project is to deliver a fully working Android application compatible with Android devices running API 23 or higher, with network connectivity. The app will be an uploaded on Play Store, any users and retail businesses are encouraged to download for easy use. 
+2	System Level Design
+2.1	Features
+NAME	DESCRIPTION
+Login and Sign Up	Allow people to access the app from verified sources like their email and phone number. This feature also allows them to retrieve information when they get locked out of their app, uninstall it, or change their phone. They can simply start from where they left.
+Status Update	      Allow users to update their results of COVID test. If it’s positive, they need to self-quarantine and will not allow to enter any stores. 
+QR Code Screening     Allow users to scan their information to ensure their status is negative to enter the stores. 
+Phone Number or Postal Code Input	Same function as QR Code Screening if QR Code is not working
+2.2	User roles and rights
+ROLES	RIGHTS
+Users	            This user can have specific access to areas in the application. This gives you even more control on what they see or do
+Retail Businesses   You can set different levels of access for this user. They can work with customers, users.
+Primary admin	The primary admin is the main user who has access to every part of the application. They can manage all users and other retail businesses tasks. By default, the primary admin is the person who initially set up the account
+2.3	System Design
+2.3.1	NodeJS Express Server
+The application uses a nodeJS Express server to process HTTP requests. This is the method in which the android application interacts with the MongoDB database to store and retrieve information. The express server is configured to handle PUT, POST and GET requests to the server. The backend Node server also makes uses of a few other frameworks to facilitate data retrieval and storage. Firstly, it uses mongoose as the ODM(object data modelling) library to manage the relationships between data as well as validate schemas and translate an object from javascript into a mongoDB document. Next it uses Bcrypt to encrypt and hash passwords before saving it to the database. Muelter is used a middleware that helps with file uploads to the database. Lastly, the backend Node server is hosted on Heroku which is a free application hosting platform. 
+2.3.2	Java Android Application 
+The application is mode using Android Studio and is coded in Java. Along with using the basic Java and Android libraries, a few other libraries are used to ensure the functionality of the application. Firstly, in order to allow for Async (asynchronous) HTTP requests to be made by the android application a library called AsyncHttpClient is used. This client provides several tools and methods that are used in our application is able to successfully interact with the backend Nodejs server we have created. Next, a library called EasyPermissions is used to validate and then request certain android OS permissions that are application needs such as the use of the camera. 
+2.3.3	MongoDB Database
+The application uses a MongoDB database that stores the customer and business data as documents in the correct collections. MongoDB is used because of its noSQL nature that allows the data being stored to be flexible and adaptable as the application use cases change and transform. The current version of MongoDB account we are using allows for up to 5gbs of data to be stored which is more than sufficient with the restrains we have taken to ensure data is being compressed and stored efficiently. The database is also able to handle 500 concurrent connections at the same time which can also be scaled if the demand shows that it is needed. 
+
+2.4	System Requirements
+2.4.1	App
+The system will include an Android app with API 23 or higher. Any Android versions with lower API is not able to use the application. The app will only allow users to submit data to the database and retail businesses to retrieve the database for checking the users’ status. 
+2.5	Functional Requirements
+2.5.1	Android Applications
+2.5.1.1	Synopsis
+Allow users to record all relevant information by registering and answering questionnaire and submit that information to a database. The Android applications will conform to identical functional requirements, non-functional requirements, and output interfaces.
+2.5.1.2	Data Collection
+The following data will be collected automatically by the app: 
+2.5.1.2.1	Status
+2.5.1.3	User Input
+The app will facilitate user input of the following data: 
+2.5.1.3.1	Full Name
+2.5.1.3.2	Address with Postal Code
+2.5.1.3.3	Phone Number
+The app will facilitate retail business input of the following data:
+2.5.1.3.4	Store Name and Number
+2.5.1.3.5	Address with Postal Code
+2.5.1.3.6	Phone Number
+2.6	Nonfunctional Requirements
+2.6.1	Android Applications
+Performance: The app runs on a recent Android device with a minimum quality battery.
+Ease of use: Users or retail businesses require no training to register an account or scan the QR Code.
+Security: The authentication system must protect users’ passwords and private information
+Graceful failure: The application should exit cleanly in the face of exceptional conditions, saving user data prior to exit, and not causing the device to hang or restart
+Form factor adaptability: The apps should function well on devices of all standard form factors
+Hardware adaptability: The app should still be usable on a device with a subset of the supported hardware features and sensors
+Minimal data transfer: The app should minimize the amount of network traffic necessary for submitting data to the server
+Network agnosticism: The app should submit data over WIFI connections or cell networks
+Minimal resource usage: The app will minimize CPU and memory usage where possible
+2.6.2	Database
+•	Availability
+–	The database should handle up to 10,000 requests per day
+–	The database should store up to 30,000,000 records
+•	Maintainability
+–	The database should allow inclusion of new data field
+3	Detail Description
+3.4	User Interface Specifications
+Using the UI, the user should be able to create, edit, and submit a user information to the local database and the project created by MongoDB. With several different people expected to use the app, ranging from citizens to retail businesses, we will need to create an app that is easy to use while supporting a wide range of users. The app is easy-to-use and instructions clearly from steps to steps and from options to options.
+3.5	Hardware Specifications
+3.5.1	Android Device
+The user must have an Android Device that can run API 23 or higher, preferably on a 64-bit device. The device must have network connectivity, either WIFI or cellular connection capability. We will assume the smallest screen size to be the size of the Nexus. Our layout will change appropriately to incorporate more and give more space between items as the screen size of the device being used is larger.
+4	Software Specifications
+4.4.1	Operating system
+This app will be designed to run on Android with API 23 or higher.
+4.4.2	Database (Schema)
+The app will run on MongoDB to store information of users and retrieve them for business’s use. It will be upgraded based on the amount of records every day and total. 
+5	Conclusion
+Our application is in necessary demand at this pandemic.  If Android version is getting popular, and organizations are waiting to adopt the application, the iOS versions are going to be developed. Our team will develop an application with all of the functionality of the iOS application with an Android feel to it. We hope to go above and beyond the current application and add addition features by request from the client. We will also be working with the MongoDB team to store as many data as possible collected from our application based on the development. We believe we have a good plan and design in place to create a consistent, yet innovative experience when compared to the other applications.
